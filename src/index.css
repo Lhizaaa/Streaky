@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --hm-empty: rgba(43, 36, 52, 0.07);
+  }
+
+  .dark {
+    color-scheme: dark;
+    --hm-empty: rgba(255, 255, 255, 0.08);
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+    margin: 0;
+    min-height: 100vh;
+    overscroll-behavior-y: none;
+  }
+
+  .dark body {
+    @apply bg-[#16121F] text-[#EDE9F5];
+  }
+
+  /* Respect reduced motion globally */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-3xl bg-white shadow-soft dark:bg-[#221B30] dark:shadow-none dark:ring-1 dark:ring-white/5;
+  }
+
+  .pill {
+    @apply rounded-full px-5 py-3 font-semibold transition-all;
+  }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Custom scrollbar — subtle */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(132, 94, 247, 0.25);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
